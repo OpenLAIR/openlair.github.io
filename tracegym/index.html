@@ -1,0 +1,343 @@
+<!doctype html>
+<!--
+  Maintenance
+  • When the repository is public, replace the disabled Code button with
+    <a class="btn" href="https://github.com/OpenLAIR/TraceGym">Code</a>.
+  • When the arXiv number exists, add an <a class="btn">arXiv</a> beside Paper
+    with href="https://arxiv.org/abs/<id>" using the assigned identifier.
+    Replace the contents of #bibtex with the corresponding arXiv BibTeX.
+  • To update the paper, overwrite assets/tracegym-paper.pdf with the new PDF.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents</title>
+  <meta name="description" content="TraceGym is an automated pipeline that turns an agent's failures into executable training environments.">
+  <link rel="canonical" href="https://openlair.github.io/tracegym/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents">
+  <meta property="og:description" content="TraceGym is an automated pipeline that turns an agent's failures into executable training environments.">
+  <meta property="og:url" content="https://openlair.github.io/tracegym/">
+  <meta property="og:image" content="https://openlair.github.io/tracegym/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents">
+  <meta name="twitter:description" content="TraceGym is an automated pipeline that turns an agent's failures into executable training environments.">
+  <meta name="twitter:image" content="https://openlair.github.io/tracegym/assets/social-card.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="script.js?v=1" defer></script>
+</head>
+<body>
+  <!-- Title and authors -->
+  <header class="masthead">
+    <div class="wrap">
+      <h1>
+        <span class="name"><img src="assets/favicon.svg" width="96" height="88" alt="">TraceGym<span class="sr-only">:</span></span>
+        <span class="subtitle">Failure-Driven Environment Synthesis for Training Terminal Agents</span>
+      </h1>
+      <div class="credits">
+        <div>
+          <ul class="authors">
+            <li>Dingjie Song<sup>1,2*</sup></li>
+            <li>Yutong Dai<sup>1</sup></li>
+            <li>Kai Mei<sup>1,3</sup></li>
+            <li>Lichao Sun<sup>2</sup></li>
+            <li>Zeyuan Chen<sup>1</sup></li>
+            <li>Ran Xu<sup>1</sup></li>
+          </ul>
+          <p class="affiliations">
+            <span><sup>1</sup> Salesforce AI Research</span> <i aria-hidden="true">·</i>
+            <span><sup>2</sup> Lehigh University</span> <i aria-hidden="true">·</i>
+            <span><sup>3</sup> Rutgers University</span>
+          </p>
+          <p class="footnote">* Work done during an internship at Salesforce AI Research.</p>
+        </div>
+
+        <!-- Paper and resources -->
+        <div class="actions">
+          <a class="btn primary" href="assets/tracegym-paper.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6m-6 4h6"/></svg>
+            Paper (PDF)
+          </a>
+          <!-- When the arXiv number exists: add an arXiv button (https://arxiv.org/abs/<id>) and replace the BibTeX entry. -->
+          <!-- Once the repository is public, replace this button with <a class="btn" href="https://github.com/OpenLAIR/TraceGym">Code</a> -->
+          <button class="btn" type="button" disabled aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Code · coming soon
+          </button>
+          <a class="btn" href="#citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3v8h4c0 2-1 4-4 5l1 2c4-1 6-4 6-8zm11 0h-7v8h4c0 2-1 4-4 5l1 2c4-1 6-4 6-8z"/></svg>
+            BibTeX
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Summary and Figure 1 -->
+    <div class="wrap overview">
+      <p class="summary"><strong>TraceGym turns an agent's own failures into training environments:</strong> it rebuilds the decision the agent got wrong inside other tasks and lets the task's existing verifier score the retry.</p>
+      <figure>
+        <a class="teaser" href="assets/figure1_core.webp">
+          <img width="2400" height="698" src="assets/figure1_core.webp" fetchpriority="high"
+               alt="Four panels. 1, Task A fails: on a Terminal-Bench 2.1 task the agent prints its result file, says &quot;Correct answer. Verified.&quot;, and the verifier rejects it. 2, Wrong decision: the failure contract says the agent treated a self-check as proof instead of an independent check. 3, Same situation in Task B: a task from the benchmark-disjoint TMax-15K pool gets one added file, output_review.md, while instruction.md and the tests stay unchanged. 4, Practice and learn: the agent runs rollouts in tasks like B and learns with RFT and GRPO, rewarded by each task's verifier.">
+          <!-- Narrow layouts show the four panels of the same linked image in reading order. -->
+          <span class="panel task" aria-hidden="true"></span>
+          <span class="panel decision" aria-hidden="true"></span>
+          <span class="panel practice" aria-hidden="true"></span>
+          <span class="panel learn" aria-hidden="true"></span>
+        </a>
+        <figcaption>
+          <strong>Figure 1</strong>
+          <span>On a Terminal-Bench 2.1 task, the agent re-reads the line it wrote, declares it correct, and is rejected because the line is wrong (①). Its wrong decision is to take this self-check as proof instead of checking independently (②). TraceGym adds to Task B, a task from the benchmark-disjoint TMax-15K pool, one note that invites the same self-check while the instruction and verifier stay unchanged (③), and the same model practices in such tasks with each task's verifier as the only reward (④).</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Key numbers -->
+    <div class="numbers">
+      <dl class="wrap">
+        <div>
+          <dt>225</dt>
+          <dd>training environments, built from 120 failed attempts of Qwen3.6-27B on 41 Terminal-Bench 2.1 tasks</dd>
+        </div>
+        <div>
+          <dt>48.8% → 56.2%</dt>
+          <dd>Terminal-Bench 2.1 success of Qwen3.6-27B under our protocol (+7.4 pp)</dd>
+        </div>
+        <div>
+          <dt>23.0% → 14.0%</dt>
+          <dd>attempts that finish but fail the verifier</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Abstract -->
+    <section class="wrap chapter split" id="abstract">
+      <div>
+        <h2>Abstract</h2>
+        <nav>
+          <a href="#method">How it works</a>
+          <a href="#results">Results</a>
+          <a href="#scope">Scope and caveats</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+      <div class="prose">
+        <p>LLM agents are increasingly used to solve tasks in terminal environments, yet they still make frequent mistakes. These failures are a valuable learning signal, because the same kinds of errors, such as declaring success without checking the output, recur across otherwise unrelated tasks. Prior work uses such failures as feedback at inference time, fine-tunes on corrected trajectories, or synthesizes new tasks around the capability that failed. However, none of them makes the agent revisit the situation in which it erred and learn to act correctly there.</p>
+        <p>We introduce TraceGym, a fully automated pipeline that turns an agent's failures into executable training environments, each placing the agent back in a situation where it made a wrong decision so that it can learn the right one. It has three stages. <em>Failure diagnosis</em> distills the agent's errors into <em>failure contracts</em>, reusable specifications of a wrong decision and its correct alternative. <em>Environment synthesis</em> recreates each contract in tasks drawn from a separate training pool, through a minimal change that leaves the task's objective and verifier intact. <em>Training</em> then uses this existing verifier as the only reward, so no new reward design is needed.</p>
+        <p>From failures of Qwen3.6-27B on Terminal-Bench 2.1 and a task pool disjoint from the benchmark, TraceGym produces 225 training environments. Training the same model on these environments, without teacher demonstrations, raises its Terminal-Bench 2.1 success from 48.8% to 56.2%, above the 50.3% of reinforcement learning on the same pool evaluated under the same protocol. On TerminalWorld-Verified, an out-of-distribution benchmark, success rises from 44.5% to 50.0%, and Qwen3.5-4B, a model whose failures were not used, also improves on both benchmarks.</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="method chapter" id="method">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="stages">
+          <li>
+            <h3>Failure diagnosis</h3>
+            <p>From 120 failures of Qwen3.6-27B on 41 Terminal-Bench 2.1 tasks, the pipeline selects 10 failure codes. Each code becomes a <em>failure contract</em>: a reusable specification of a wrong decision and its correct alternative.</p>
+          </li>
+          <li>
+            <h3>Environment synthesis</h3>
+            <p>Each environment adds one file to an existing task, designed to put the agent in the kind of situation where it made a wrong decision. The task's instruction and verifier stay unchanged. Source tasks come from TMax-15K (14,601 tasks), disjoint from Terminal-Bench. No benchmark task is used in training.</p>
+          </li>
+          <li>
+            <h3>Training</h3>
+            <p>Training uses the task's own verifier as the only reward, so no new reward design is needed: rejection fine-tuning (RFT) followed by curriculum GRPO. An LLM (GPT-5.6-Sol) diagnoses the failures and writes the added files. The policy learns only from the verifier's pass/fail.</p>
+          </li>
+        </ol>
+        <figure>
+          <a href="assets/method.webp">
+            <img width="2000" height="1325" src="assets/method.webp" loading="lazy"
+                 alt="Pipeline diagram. Failure diagnosis: 120 failed trajectories are analyzed by two LLM steps and mapped to a failure taxonomy, for example B.9 Invalid verification oracle (output inspection treated as proof); codes are ranked by the number of tasks with evidence and the top 10 become frozen failure contracts. Environment synthesis: for a selected source task, an intervention file such as output_review.md is proposed, a deterministic compiler adds it to the source task while the instruction and verifier stay unchanged, and candidates pass a static audit and a runtime check that the agent fails with the intended code, giving 225 training environments.">
+          </a>
+          <figcaption>
+            <strong>The TraceGym pipeline.</strong>
+            <span>Left: failed trajectories are diagnosed into failure codes, and each of the top-10 codes is specified as one frozen failure contract. Right: an informational file is added to a compatible source task with its instruction and verifier unchanged. Bottom: environments that pass the static audit and the runtime check are used for training.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Construction yield -->
+        <div class="split yield">
+          <h3>Construction yield</h3>
+          <p>2,500 construction attempts (10 codes × 250) → 2,110 pass the static check → <strong>225 training environments</strong> where the model failed with the intended code.</p>
+        </div>
+        <figure>
+          <a href="assets/yield_pipeline.webp">
+            <img width="2000" height="360" src="assets/yield_pipeline.webp" loading="lazy"
+                 alt="Flow of 2,500 construction attempts (10 codes × 250): 2,110 pass the static check (84.4%), 1,946 give a valid interaction (92.2%), 438 are valid failures (22.5%), and 231 match the intended code on re-diagnosis (52.7%), including 132 where it is the primary code. 390 are rejected statically, 164 hit infrastructure errors, 1,508 succeed and 207 do not match.">
+          </a>
+          <figcaption>231 environments match the intended code on re-diagnosis; 225 of them form the training pool (6 removed for missing inputs or unreachable targets).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="wrap chapter results" id="results">
+      <h2>Results</h2>
+
+      <!-- Terminal-Bench 2.1 -->
+      <div class="split">
+        <div>
+          <h3 id="main-result">Terminal-Bench 2.1</h3>
+          <p>All rows measured under our protocol (Harbor + Terminus-2, each task's own time limit, timeouts count as failures).</p>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table aria-labelledby="main-result">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Terminal-Bench 2.1 success (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Qwen3.6-27B (base)</th>
+                  <td>48.8</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tmax-27B (RL on the same base model and task pool)</th>
+                  <td>50.3</td>
+                </tr>
+                <tr class="highlight">
+                  <th scope="row">TraceGym-27B</th>
+                  <td>56.2 <span>(+7.4 pp)</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="row">Qwen3.5-4B (base)</th>
+                  <td>17.2</td>
+                </tr>
+                <tr class="highlight">
+                  <th scope="row">TraceGym-4B</th>
+                  <td>20.2 <span>(+3.0 pp)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li><strong>27B rows:</strong> 89 tasks × 5 attempts = 445 attempts. Single-trial success ranges from 46.1–55.1% for the base model and 55.1–57.3% for TraceGym-27B.</li>
+            <li><strong>TraceGym vs. Tmax-27B:</strong> +5.8 pp, approximate 95% interval [−0.7, +12.3], which includes 0.</li>
+            <li><strong>4B rows:</strong> 3 trials. The 4B model is trained on the environments built from the 27B model's failures, with one round of GRPO and no RFT.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Failure evidence and interpretation -->
+      <aside class="caveat split">
+        <h3>The failures come from the same benchmark</h3>
+        <p>The failures that seed construction come from Terminal-Bench 2.1, although no benchmark task is used in training. The gain is concentrated on the 41 tasks that supplied failure evidence: <strong>+18.3 pp [+8.5, +29.3]</strong> vs. <strong>+2.1 pp [−4.2, +8.3]</strong> on the other 48 (trials 1–2, paired task-cluster bootstrap).</p>
+      </aside>
+      <div class="split">
+        <h3>Where the gain comes from</h3>
+        <p>The gain comes from fewer wrong answers, not fewer timeouts: attempts that finish but fail the verifier drop from <strong>23.0% to 14.0%</strong>; timeouts stay near 30%. Targeted failure codes fall more than non-targeted ones on average (4.2 vs. 2.1 pp), but the difference is within noise. (Trials 1–2, 178 attempts per side, paired by task and seed.)</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="split">
+        <div>
+          <h3 id="controls">Controls</h3>
+          <p>Every control trained with the same procedure scores lower than TraceGym-27B (56.2%) on Terminal-Bench 2.1, but by margins within trial-to-trial variation.</p>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table aria-labelledby="controls">
+              <thead>
+                <tr>
+                  <th scope="col">Control (same training procedure)</th>
+                  <th scope="col">Terminal-Bench 2.1 (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">RFT only</th>
+                  <td>51.9</td>
+                </tr>
+                <tr>
+                  <th scope="row">Unmodified source tasks (no added file)</th>
+                  <td>51.9</td>
+                </tr>
+                <tr>
+                  <th scope="row">Uniform curriculum</th>
+                  <td>53.9</td>
+                </tr>
+                <tr class="highlight">
+                  <th scope="row">TraceGym-27B</th>
+                  <td>56.2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Approximate 95% intervals of the differences all include 0 (e.g. RFT only: +4.3 pp [−2.3, +10.8]). <strong>Which design choice drives the gain remains open.</strong></p>
+        </div>
+      </div>
+
+      <!-- Other benchmarks -->
+      <div class="split">
+        <h3>Beyond Terminal-Bench 2.1</h3>
+        <div class="prose">
+          <p><strong>TerminalWorld-Verified</strong> (200 tasks, one attempt each): success rises from 44.5% to 50.0%. This is suggestive, not conclusive: a separate local run with five attempts per task gives 44.9% → 45.7% (+0.8 pp, 95% CI [−1.5, +3.2]).</p>
+          <p><strong>Qwen3.5-4B</strong> on TerminalWorld-Verified (3 attempts per task): 18.0% → 22.5%. Under the same protocol, Tmax-4B reaches 21.3%.</p>
+          <p><strong>Other coding benchmarks, no regression:</strong> SWE-bench Verified 76.5% → 76.5% (200 random tasks, one attempt each); Aider Polyglot 47.9% → 49.0% (225 tasks, three attempts each).</p>
+        </div>
+      </div>
+
+      <!-- Training details -->
+      <div class="split">
+        <h3>Training details</h3>
+        <div class="prose">
+          <p>The success-adaptive curriculum yields an estimated 32% more informative GRPO groups than uniform sampling (543 vs. 412; 412 is an estimate), an advantage that shrinks over rounds.</p>
+          <p>Training TraceGym-27B (base sampling, RFT and curriculum GRPO) takes 1,455 H200-hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope and caveats -->
+    <section class="chapter scope" id="scope">
+      <div class="wrap split">
+        <h2>Scope and caveats</h2>
+        <ul>
+          <li>The failures that seed construction come from Terminal-Bench 2.1, so <strong>Terminal-Bench 2.1 is not a fully held-out test.</strong></li>
+          <li>Controls and Tmax-27B score lower by margins within trial-to-trial variation; their intervals are approximate and not paired by task. Which design choice drives the gain remains open, as does a direct comparison with other failure-driven methods.</li>
+          <li>The added file acts only in rollouts that read it. In 186 environments with 8 base-model rollouts each, the file is read in 28.7% [23.5, 34.1] of rollouts, and base success is 71.4% with the file and 72.2% without (−0.8 pp [−2.8, +1.3]): the file does not change task difficulty for the base model.</li>
+          <li>Matching a re-diagnosed failure to the intended code is an observational consistency check, not causal evidence.</li>
+          <li>TerminalWorld-Verified results are suggestive, not conclusive.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="wrap chapter" id="citation">
+      <div class="citation-head">
+        <h2>Citation</h2>
+        <button class="btn primary" id="copy" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>
+          <span aria-live="polite">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre><code id="bibtex">@misc{song2026tracegym,
+  title        = {TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents},
+  author       = {Song, Dingjie and Dai, Yutong and Mei, Kai and Sun, Lichao and Chen, Zeyuan and Xu, Ran},
+  year         = {2026},
+  howpublished = {\url{https://openlair.github.io/tracegym/}}
+}</code></pre>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <span class="name"><img src="assets/favicon.svg" width="96" height="88" alt="">TraceGym</span>
+      <a href="https://openlair.github.io/">OpenLAIR <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
