@@ -28,8 +28,8 @@
   <meta name="twitter:image" content="https://openlair.github.io/tracegym/assets/social-card.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0b2445">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#overview">Skip to overview</a>
@@ -225,7 +225,7 @@
             </svg>
             <div class="narrative">
               <h2>One added file</h2>
-              <p>In a separate TMax-15K task, the note suggests checking that a file exists and parses. That check alone cannot verify its contents.</p>
+              <p>In Task B, the note suggests checking that a file exists and parses. That alone cannot verify its contents.</p>
               <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Include output_review.md">
                 <span aria-hidden="true"></span>output_review.md
               </button>
@@ -328,7 +328,7 @@
 
         <div class="split training-note">
           <h3>What stays fixed</h3>
-          <p>GPT-5.6-Sol diagnoses failures and proposes a single file for a task drawn from outside Terminal-Bench. The instruction and verifier stay unchanged. Only the verifier’s pass or fail decision supplies the reward for rejection fine-tuning and curriculum GRPO.</p>
+          <p>GPT-5.6-Sol diagnoses failures and proposes one new file for a task from TMax-15K, a pool separate from Terminal-Bench. The instruction and verifier stay unchanged. The verifier’s pass or fail decision is the only reward for rejection fine-tuning and curriculum GRPO.</p>
         </div>
         <!-- Construction yield -->
         <div class="split yield">

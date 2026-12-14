@@ -11,10 +11,10 @@
   --note: #344f6c;
   --sans: "Geist", system-ui, sans-serif;
   --serif: "Newsreader", Georgia, serif;
-  --width: 1180px;
+  --width: 1062px;
   --gutter: clamp(20px, 5vw, 80px);
-  --space: clamp(54px, 7.2vw, 108px);
-  --gap: clamp(30px, 4.5vw, 72px);
+  --space: clamp(54px, 7.2vw, 97px);
+  --gap: clamp(30px, 4.5vw, 65px);
   --nav-height: 54px;
   --ease: cubic-bezier(.2, .75, .22, 1);
 }
@@ -155,7 +155,7 @@ sup { font-size: .72em; color: var(--mint); margin-left: .14em; line-height: 0; 
 .affiliations span { display: inline-block; }
 .affiliations sup { margin: 0 .12em 0 0; }
 .affiliations i { font-style: normal; padding-inline: .5em; }
-.footnote { margin-top: 3px; font-size: .875rem; }
+.footnote { margin-top: 3px; font-size: max(13px, .875rem); }
 .actions { margin-top: 1em; gap: 10px; }
 .btn, .text-link, footer a, .expand, nav a, .toolbar button {
   display: inline-flex;
@@ -347,6 +347,18 @@ dialog::backdrop { background: rgb(6 22 42 / 82%); }
 .canvas img { flex: none; margin: auto; cursor: zoom-in; align-self: flex-start; }
 .canvas img.enlarged { cursor: zoom-out; }
 
+/* Keep the desktop reading column and typography in proportion.
+   Preserve the full-size controls and type on smaller screens. */
+@media screen and (min-width: 991px) {
+  html { font-size: 90%; }
+  body { font-size: clamp(1.08rem, 1.35vw, 1.125rem); }
+  .masthead { padding-block: clamp(20px, 2vw, 29px) clamp(14px, 1.45vw, 21px); }
+  .credits { margin-top: 16px; }
+  .overview { padding-top: min(2.1vw, 28px); }
+  .btn { padding: 10px 19px; min-height: 44px; }
+  nav a { padding-inline: min(2.1vw, 29px); }
+}
+
 /* Compact screens */
 @media (max-width: 990px) {
   .split { grid-template-columns: 1fr 2.25fr; gap: 24px; }
@@ -473,7 +485,7 @@ dialog::backdrop { background: rgb(6 22 42 / 82%); }
 .steps button { padding: 0 1.12em; }
 .steps button:hover, .paging button:not(:disabled):hover { background: var(--light); }
 .steps button[aria-pressed="true"] { background: var(--paper); color: var(--blue); }
-.transport .play { width: 112px; background: var(--navy); color: var(--paper); }
+.transport .play { width: 7rem; background: var(--navy); color: var(--paper); }
 .play:hover { background: var(--blue); }
 .play svg { color: var(--mint); width: 1em; }
 .play .pause-icon, .playing .play-icon { display: none; }
@@ -577,11 +589,22 @@ dialog::backdrop { background: rgb(6 22 42 / 82%); }
   @keyframes signal { 0%,100% { opacity: 0; } 30%,70% { opacity: 1; } }
   @keyframes insert-file { from { opacity: 0; transform: translate(32px, -22px); } }
 }
+@media screen and (min-width: 991px) {
+  .transport { padding: 7px 14px; }
+  .scene {
+    min-height: 284px;
+    gap: min(3vw, 43px);
+    padding: 16px min(3vw, 41px);
+  }
+  .art { max-width: 486px; }
+}
 @media (max-width: 1080px) {
   .transport { gap: 4px; padding-inline: 10px; }
   .steps button { padding-inline: .8em; }
   .steps svg { display: none; }
   .choices button { font-size: .92rem; padding-inline: .8em; }
+}
+@media (max-width: 990px) {
   .scene { gap: 22px; padding: 25px; grid-template-columns: 1.05fr 1fr; }
 }
 @media (max-width: 850px) {
@@ -690,7 +713,7 @@ figure.animated-figure:not(.example) { display: block; }
 .film .film-toggle {
   background: var(--navy);
   color: white;
-  width: 112px;
+  width: 7rem;
   flex: none;
 }
 .film .film-toggle:hover { background: var(--blue); }
@@ -703,7 +726,7 @@ figure.animated-figure:not(.example) { display: block; }
 .shots button[aria-pressed="true"] { background: white; color: var(--blue); }
 .film .expand { white-space: nowrap; padding-inline: .35em; margin: 0; }
 .frame {
-  padding: 28px 30px;
+  padding: 25px 27px;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
@@ -729,8 +752,8 @@ figure.animated-figure:not(.example) { display: block; }
 .director {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 20px 28px;
+  gap: 22px;
+  padding: 18px 25px;
   background: #e3f1ff;
   line-height: 1.45;
 }
@@ -740,7 +763,7 @@ figure.animated-figure:not(.example) { display: block; }
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,2.15fr);
   align-items: center;
-  gap: 30px;
+  gap: 27px;
   font-size: 1rem;
 }
 .lines strong {

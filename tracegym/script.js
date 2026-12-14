@@ -143,7 +143,7 @@ function choose(strategy) {
 function includeNote(included) {
   note.setAttribute('aria-checked', included);
   fileDetail.textContent = included ? addedText
-    : 'This is the original TMax-15K task. Add the note to recreate the choice from Task A. The instruction and verifier stay the same.';
+    : 'This is the original task. Add the note to recreate the choice from Task A. The instruction and verifier stay the same.';
   scenes[2].classList.toggle('without-note', !included);
   scenes[2].querySelector('svg').setAttribute('aria-label', included
     ? 'TraceGym adds output_review.md. The instruction and tests stay fixed.'
@@ -586,9 +586,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         position(55,y-13,cue(1,start,start+.78,'sweep',box(0,0,count/41*144,13,i===0?teal:blue,3))) +
         cue(1,start+.49,start+.9,'up',label(241,y,count,19,670,ink,'end'));
     }).join('');
-    const pool = cue(2,0,.52,'up',box(4,49,246,74,ink,9)+
-      label(127,79,'TMax-15K',21,675,'white','middle') +
-      label(127,106,'14,601 source tasks',18,535,'#a4f3e7','middle')) +
+    const pool = cue(2,0,.52,'up',box(4,49,246,74,faint,9)+
+      label(127,82,'14,601',26,650,ink,'middle') +
+      label(127,107,'source tasks',18,510,gray,'middle')) +
       cue(2,.51,1.15,'rise',`<path d="M13 131H241L177 182H77Z" fill="#c6e4fb"/>`) +
       cue(2,.98,1.4,'up',label(127,159,'Contract fit',17,640,ink,'middle')) +
       cue(2,1.45,1.9,'up',box(30,193,194,43,'#cfefe8',7)+label(127,221,'Solvable task',18,630,teal,'middle'));
@@ -681,7 +681,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 
   function successChart() {
-    const palette = ['#7896b1', '#3b5573', blue];
+    const palette = ['#819bb3', '#b2c8da', blue];
     const key = (x,name,color) => box(x,55,14,14,color,2)+label(x+21,68,name,17,520);
     const axis = i => {
       const y=315-i*3.06;
@@ -695,7 +695,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     const gain = (x,y,delta,phase,delay) =>
       cue(phase+1,delay,delay+.5,'up',label(x,y,'+'+delta+' pp',20,670,teal,'middle'));
     const art = label(4,29,'Terminal-Bench 2.1 success (%)',22,650) +
-      key(6,'Base',palette[0])+key(99,'Tmax-27B',palette[1])+key(240,'TraceGym',palette[2])+
+      key(6,'Base',palette[0])+key(99,'RL baseline',palette[1])+key(246,'TraceGym',palette[2])+
       [0,20,40,60].map(axis).join('') +
       col(68,48.8,0,0,.08)+col(138,50.3,1,0,.57)+col(208,56.2,2,0,1.1)+gain(236,102,'7.4',0,2.28)+
       col(354,17.2,0,1,.08)+col(424,20.2,2,1,.74)+gain(452,215,'3.0',1,1.94)+
@@ -743,7 +743,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       ['Train','225 training environments','Six matches have missing inputs or unreachable targets. The training pool contains the other 225.',4]
     ],
     results: [
-      ['Data','From failures to training tasks','The 10 most widespread failure codes guide construction. All 225 training environments come from TMax-15K, a separate task pool.',1],
+      ['Data','From failures to training tasks','TraceGym uses the 10 most widespread failure codes to build 225 training environments from tasks outside Terminal-Bench.',1],
       ['27B','48.8% to 56.2%','TraceGym-27B gains 7.4 percentage points over its base model. Most of the gain comes from the 41 tasks that supplied failure evidence.',2],
       ['4B','17.2% to 20.2%','TraceGym-4B gains 3.0 percentage points after training on environments built from the larger model’s failures.',2],
       ['Errors','Fewer rejected answers','Finished attempts rejected by the verifier drop from 23.0% to 14.0%. Targeted codes fall more than other codes, but the gap is within noise.',3]
@@ -847,7 +847,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     const frame = film.querySelector('.frame');
     frame.setAttribute('role','img');
     frame.setAttribute('aria-label', type === 'method'
-      ? 'Of 30 codes, 11 describe system failures, 11 solver quality and 8 domain reasoning. TraceGym selects the 10 most widespread. Evidence covers 30 tasks for B.9, 20 each for B.10 and B.8 and 16 for B.1. Tasks come from 14,601 TMax-15K sources and undergo static, runtime and diagnostic checks.'
+      ? 'Of 30 codes, 11 describe system failures, 11 solver quality and 8 domain reasoning. TraceGym selects the 10 most widespread. Evidence covers 30 tasks for B.9, 20 each for B.10 and B.8 and 16 for B.1. TraceGym draws from 14,601 source tasks and runs static, runtime and diagnostic checks.'
       : figure.querySelector('img').alt);
     const buttons = [...toolbar.querySelectorAll('.shots button')];
     const copy = [...film.querySelector('.lines').children];
